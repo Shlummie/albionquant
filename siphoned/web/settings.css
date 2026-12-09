@@ -1,0 +1,88 @@
+/* Settings screen: layout only (components and colors live in base.css). */
+.settings {
+  display: grid;
+  grid-template-columns: minmax(0, 880px);
+  gap: var(--s-5);
+  align-items: start;
+}
+.settings__nav {
+  display: none;
+}
+.settings__main {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  min-width: 0;
+}
+/* Wide windows: in-page section links on the left. */
+@media (min-width: 1280px) {
+  .settings {
+    grid-template-columns: 180px minmax(0, 880px);
+  }
+  .settings__nav {
+    display: flex;
+    position: sticky;
+    top: 0;
+  }
+}
+.settings__main > .panel {
+  scroll-margin-top: var(--s-4);
+}
+.settings__stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  min-width: 0;
+}
+.settings__stack--loose {
+  gap: var(--s-5);
+}
+.settings__section {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  min-width: 0;
+}
+.settings__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: var(--s-3) var(--s-4);
+  align-items: start;
+}
+.settings__grid--five {
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+}
+.settings__grid--narrow {
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+}
+.settings__fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+.settings__checks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-2) var(--s-4);
+}
+.settings__actions {
+  justify-content: flex-end;
+}
+.settings__table {
+  overflow-x: auto;
+}
+.settings__cell-input {
+  width: 120px;
+}
+.settings__table .field__error {
+  display: block;
+}
+@media (max-width: 999px) {
+  .settings__grid--five {
+    grid-template-columns: repeat(auto-fill, minmax(100px, 1fr));
+  }
+}

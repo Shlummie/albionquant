@@ -1,0 +1,216 @@
+/* Black Market screen: layout only. Colors, type and components come from base.css. */
+
+/* Find tab: filter bar, the latest capture, then list and detail side by side. */
+.bm-find {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+  flex: 1 1 auto;
+  min-height: 0;
+}
+.bm-filters {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-3);
+}
+.bm-filters__search {
+  flex: 0 1 240px;
+  min-width: 160px;
+  margin-left: auto;
+}
+.bm-recent {
+  margin: 0;
+}
+.bm-recent__line {
+  display: block;
+}
+.bm-recent__more {
+  margin-top: var(--s-1);
+}
+.bm-recent > .btn {
+  margin-left: 0;
+  margin-top: var(--s-1);
+}
+
+/* The list */
+.bm-list {
+  table-layout: fixed;
+  min-width: 620px;
+}
+.bm-list thead th {
+  white-space: normal;
+  line-height: 1.2;
+}
+.bm-col-pays,
+.bm-col-limit,
+.bm-col-seen {
+  width: 100px;
+}
+.bm-col-profit {
+  width: 92px;
+}
+.bm-col-status {
+  width: 104px;
+}
+@media (min-width: 1600px) {
+  .bm-col-pays,
+  .bm-col-limit,
+  .bm-col-seen {
+    width: 128px;
+  }
+  .bm-col-profit {
+    width: 116px;
+  }
+  .bm-col-status {
+    width: 132px;
+  }
+}
+.bm-list .item {
+  min-width: 0;
+}
+.bm-list .chips {
+  flex-wrap: wrap;
+}
+.bm-loading,
+.bm-empty {
+  padding: var(--s-4);
+}
+.bm-progress {
+  margin: 0;
+  padding: var(--s-2) var(--s-3);
+}
+
+/* The detail panel */
+.bm-detail__head {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+}
+.bm-detail__title {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+.bm-detail__title h2 {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.bm-detail__main,
+.bm-detail__tables {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+.bm-detail__main p,
+.bm-detail__main dl {
+  margin: 0;
+}
+.bm-actions {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-2);
+}
+.bm-actions p {
+  margin: 0;
+}
+.bm-upgrade .btn {
+  margin-left: var(--s-1);
+}
+.bm-detail__section h3 {
+  margin: 0 0 var(--s-1);
+}
+
+/* Forms inside the detail panel */
+.bm-form {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-3);
+}
+.bm-form p {
+  margin: 0;
+}
+.bm-form--inline {
+  flex-direction: row;
+  align-items: flex-end;
+}
+.bm-form__fields {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: var(--s-3);
+}
+.bm-form__grow {
+  flex: 1 1 160px;
+  min-width: 0;
+}
+.bm-form__qty {
+  flex: 0 0 96px;
+}
+#bm-manual .bm-form {
+  margin-top: var(--s-3);
+}
+
+/* Run tab */
+.bm-run {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow: auto;
+}
+.bm-run__table {
+  overflow-x: auto;
+}
+.bm-run__table .table {
+  min-width: 860px;
+}
+.bm-col-bought,
+.bm-col-sell {
+  width: 180px;
+}
+.bm-run__table .bm-col-profit {
+  width: 150px;
+}
+.bm-col-action {
+  width: 280px;
+}
+.bm-run__note {
+  margin: var(--s-1) 0 0;
+}
+.bm-run__actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--s-2);
+}
+.bm-sold {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+}
+.bm-sold__input {
+  width: 130px;
+}
+.bm-run__finish {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--s-2) var(--s-4);
+}
+.bm-run__finish p {
+  flex: 1 1 320px;
+  margin: 0;
+}
+
+/* Narrow windows: the list stacks above the detail; the page scrolls instead of each part. */
+@media (max-width: 999px) {
+  .bm-run {
+    overflow: visible;
+  }
+  .bm-filters__search {
+    flex: 1 1 200px;
+    margin-left: 0;
+  }
+}

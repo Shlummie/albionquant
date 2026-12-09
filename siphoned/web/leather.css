@@ -1,0 +1,47 @@
+/* Leather refining screen: layout only. Colors, type and components live in base.css. */
+#screen-leather .lr-tools {
+  gap: var(--s-3) var(--s-4);
+}
+#screen-leather .lr-budget {
+  width: 120px;
+}
+#screen-leather #lr-silver {
+  width: 150px;
+}
+#screen-leather #lr-feed {
+  max-width: 380px;
+}
+/* Long column titles wrap so the list fits beside the detail panel. */
+#screen-leather #lr-list thead th {
+  white-space: normal;
+  line-height: 1.2;
+}
+/* A wide small table scrolls inside the detail panel instead of widening it. */
+#screen-leather .lr-scroll {
+  overflow-x: auto;
+}
+#screen-leather .lr-list-note {
+  margin: 0;
+  padding: var(--s-3) var(--s-4);
+}
+#screen-leather .lr-stack {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+#screen-leather .lr-reasons {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-1);
+  padding-left: var(--s-4);
+  list-style: disc;
+}
+#screen-leather #lr-detail .panel__head {
+  gap: var(--s-3);
+}
+#screen-leather #lr-detail .item {
+  min-width: 0;
+}
+#screen-leather #lr-detail .empty {
+  padding: var(--s-4) 0;
+}

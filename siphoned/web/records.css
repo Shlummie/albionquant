@@ -1,0 +1,40 @@
+/* Records screen: layout only (components come from base.css). */
+#screen-records > * {
+  flex: none;
+}
+.rec-pane {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s-4);
+}
+.rec-table {
+  margin-top: var(--s-3);
+}
+.rec-item {
+  max-width: 320px;
+}
+.rec-status {
+  display: flex;
+  align-items: center;
+  gap: var(--s-3);
+  white-space: nowrap;
+}
+#rec-mails-foot {
+  display: flex;
+  justify-content: center;
+}
+
+@media (max-width: 1399px) {
+  .rec-item {
+    max-width: 220px;
+  }
+}
+/* Narrow windows: the mail table scrolls sideways inside its panel instead of widening the page. */
+@media (max-width: 1279px) {
+  .rec-table {
+    overflow-x: auto;
+  }
+  .rec-item {
+    max-width: 180px;
+  }
+}
